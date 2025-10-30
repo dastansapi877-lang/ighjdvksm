@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ERS Kebab — Настоящие кебабы Казахстана</title>
+  <style>
+    :root {
+      --accent:#e63946;
+      --accent-dark:#c72c38;
+      --bg:#fff9f5;
+      --muted:#6b7280;
+      --card:#ffffff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,Segoe UI,Roboto,'Helvetica Neue',Arial,sans-serif;
+      background:linear-gradient(180deg,#fff,#fff9f5);
+      color:#111;
+      line-height:1.4;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+    .brand{font-weight:700;font-size:20px;color:var(--accent)}
+    nav{display:flex;gap:12px}
+    nav a{padding:8px 12px;border-radius:8px;background:transparent;color:var(--muted)}
+    nav a:hover{background:rgba(0,0,0,0.04);color:#111}
+    .hero{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#fff 0%, #fff9f5 100%);padding:30px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,0.06);gap:20px}
+    .hero .left{max-width:62%}
+    .hero h1{font-size:28px;margin:0 0 8px}
+    .hero p{margin:0 0 16px;color:var(--muted)}
+    .hero .cta{display:inline-block;background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;font-weight:600;transition:background .25s}
+    .hero .cta:hover{background:var(--accent-dark)}
+    .hero .image{width:320px;height:200px;border-radius:12px;overflow:hidden;flex-shrink:0;box-shadow:0 10px 30px rgba(0,0,0,0.08)}
+    .hero img{width:100%;height:100%;object-fit:cover;display:block}
+    .section{margin-top:26px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:14px}
+    .card{background:var(--card);border-radius:10px;padding:14px;box-shadow:0 8px 20px rgba(0,0,0,0.04);display:flex;flex-direction:column;gap:10px}
+    .card .thumb{height:160px;border-radius:8px;overflow:hidden}
+    .card img{width:100%;height:100%;object-fit:cover;display:block}
+    .card h3{margin:0;font-size:18px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    footer{margin-top:28px;padding:18px;text-align:center;color:var(--muted);font-size:14px}
+    /* форма */
+    form label{display:block;margin-bottom:4px;font-weight:500}
+    input,textarea{
+      width:100%;
+      padding:8px 10px;
+      border:1px solid #ddd;
+      border-radius:8px;
+      font-size:14px;
+      font-family:inherit;
+      transition:border .2s,box-shadow .2s;
+    }
+    input:focus,textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 2px rgba(230,57,70,0.15)}
+    .btn{
+      background:var(--accent);
+      color:#fff;
+      border:none;
+      padding:10px 14px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+      transition:background .25s;
+    }
+    .btn:hover{background:var(--accent-dark)}
+    .order-row{display:flex;gap:12px}
+    .col{flex:1}
+    .modal-backdrop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.45);z-index:2000}
+    .modal-backdrop.open{display:flex}
+    .modal{background:#fff;padding:20px;border-radius:10px;max-width:420px;width:92%;box-shadow:0 14px 40px rgba(0,0,0,0.25);text-align:center}
+    @media (max-width:680px){
+      .order-row{flex-direction:column}
+      .cards{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">ERS Kebab</div>
+      <nav>
+        <a href="#menu">Меню</a>
+        <a href="#order">Заказ</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="left">
+        <h1>Настоящие кебабы Казахстана</h1>
+        <p>Свежайшее мясо, ароматные специи и восточный вкус прямо к вашему столу!</p>
+        <a class="cta" href="#order">Заказать кебаб</a>
+      </div>
+      <div class="image">
+        <img src="https://images.unsplash.com/photo-1601050690597-1e7e932d88f8?auto=format&fit=crop&q=80&w=900" alt="Кебаб">
+      </div>
+    </section>
+
+    <section id="menu" class="section">
+      <h2>Наше меню</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1601924582971-c9d2b8a4f4b3?auto=format&fit=crop&q=80&w=900" alt="Классический донер"></div>
+          <h3>Донер Классик</h3>
+          <p>Сочная говядина, свежие овощи и фирменный чесночный соус.</p>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1606491956689-2ee4e89b9b16?auto=format&fit=crop&q=80&w=900" alt="Острый кебаб"></div>
+          <h3>Острый Кебаб</h3>
+          <p>Мясо на углях с перцем чили и восточными специями.</p>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1605433247501-3b6b8fae96cf?auto=format&fit=crop&q=80&w=900" alt="Кебаб с курицей"></div>
+          <h3>Куриный Спешиал</h3>
+          <p>Мягкое куриное филе, свежий лаваш и сливочный соус йогурт.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="order" class="section">
+      <h2>Заказ</h2>
+      <form id="orderForm" novalidate>
+        <div class="order-row">
+          <div class="col">
+            <label for="name">Имя</label>
+            <input id="name" name="name" required minlength="2" placeholder="Ваше имя">
+          </div>
+          <div class="col">
+            <label for="phone">Телефон</label>
+            <input id="phone" name="phone" required placeholder="+7 (___) ___-__-__">
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <label for="to">Email</label>
+          <input id="to" name="to" type="email" required placeholder="example@mail.com">
+        </div>
+        <div style="margin-top:12px">
+          <label for="comment">Комментарий</label>
+          <textarea id="comment" name="comment" rows="3" placeholder="Комментарий к заказу"></textarea>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:10px;align-items:center">
+          <button class="btn" id="sendBtn" type="submit">Отправить</button>
+          <div id="sending" style="color:var(--muted);display:none">Отправка...</div>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      <div>© 2025 ERS Kebab — Настоящие кебабы Казахстана</div>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h3 id="modalTitle">Результат</h3>
+      <p id="modalText">Текст ответа сервера</p>
+      <button class="btn" id="modalClose">Закрыть</button>
+    </div>
+  </div>
+
+  <script>
+    const form=document.getElementById('orderForm');
+    const btn=document.getElementById('sendBtn');
+    const sending=document.getElementById('sending');
+    const modal=document.getElementById('modalBackdrop');
+    const title=document.getElementById('modalTitle');
+    const text=document.getElementById('modalText');
+    const close=document.getElementById('modalClose');
+
+    close.onclick=()=>modal.classList.remove('open');
+    modal.onclick=e=>{if(e.target===modal)modal.classList.remove('open')};
+
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      const name=form.name.value.trim();
+      const phone=form.phone.value.trim();
+      const to=form.to.value.trim();
+      const comment=form.comment.value.trim();
+      if(!name||name.length<2)return alert('Введите имя');
+      if(!phone)return alert('Введите телефон');
+      if(!to.includes('@'))return alert('Введите корректный email');
+
+      btn.disabled=true;
+      sending.style.display='inline';
+
+      // эмуляция ответа от сервера
+      setTimeout(()=>{
+        const success=Math.random()>0.5; // случайный результат
+        if(success){
+          title.textContent='Успешно!';
+          text.textContent='Ваш заказ принят (эмуляция).';
+        }else{
+          title.textContent='Ошибка!';
+          text.textContent='Не удалось отправить заказ. Попробуйте позже.';
+        }
+        modal.classList.add('open');
+        btn.disabled=false;
+        sending.style.display='none';
+        form.reset();
+      },1000);
+    });
+  </script>
+</body>
+</html>
